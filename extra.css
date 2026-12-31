@@ -258,3 +258,17 @@
   .workspace-search { flex:1 1 100%; min-width:0; }
   .quick-tools-track > :not(.workspace-search) { flex:1; justify-content:center; }
 }
+
+/* Phone: taller picture box, and every menu button visible without swiping */
+@media (max-width:720px) {
+  .life-sidebar { max-height:none !important; overflow:hidden !important; background-size:cover, cover, cover !important; background-position:center, center, center !important; background-attachment:scroll !important; }
+  .life-sidebar .sidebar-brand { margin-bottom:190px; border-bottom:0; }
+  .life-sidebar .sidebar-nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-top:6px; overflow:visible; }
+  .life-sidebar .side-link { flex-direction:column; justify-content:center; gap:3px; width:100%; min-height:54px; padding:6px 3px; font-size:.7rem; letter-spacing:0; text-align:center; white-space:normal; border-color:rgba(255,255,255,.22); background:rgba(20,10,30,.45); }
+  .life-sidebar .side-link.active { background:var(--accent); border-color:#fff; }
+}
+/* Phone: the last button fills any empty space in its row */
+@media (max-width:720px) {
+  .life-sidebar .side-link:last-child:nth-child(3n+2) { grid-column:span 2; }
+  .life-sidebar .side-link:last-child:nth-child(3n+1) { grid-column:1 / -1; }
+}
