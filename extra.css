@@ -250,3 +250,11 @@
 .bouquet .ribbon { fill:none; stroke:var(--accent); stroke-width:4; stroke-linecap:round; }
 #view-gate h3, .side-link[data-view-link="gate"] span { color:var(--accent); }
 .side-link[data-view-link="gate"] span { color:color-mix(in srgb,var(--border) 75%,white); }
+
+/* Phone: Quick Tools as a neat rounded box */
+@media (max-width:700px) {
+  .workspace-quick-tools { flex-direction:column; align-items:stretch; border-radius:20px; padding:14px; }
+  .quick-tools-track { flex:none; }
+  .workspace-search { flex:1 1 100%; min-width:0; }
+  .quick-tools-track > :not(.workspace-search) { flex:1; justify-content:center; }
+}
