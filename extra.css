@@ -21,7 +21,9 @@
 .page-inspire b { display:block; margin-bottom:4px; font-size:1.35rem; }
 .idea-chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
 .idea-chips button { padding:8px 14px; border:1px dashed var(--accent); border-radius:999px; color:var(--accent); background:#fff; font:inherit; font-size:.82rem; cursor:pointer; }
-.vision-grid { grid-template-columns:1fr; }
+.vision-grid { grid-template-columns:minmax(0,1fr); }
+#view-vision .module-card { min-width:0; }
+#view-vision form input { min-width:0; flex:1; }
 
 /* A different list design for each page */
 .module-card[data-module="vision"] .module-list,
