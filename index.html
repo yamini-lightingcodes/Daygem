@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daygem — Your day, in your colors</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="extra.css">
+</head>
+<body>
+  <aside class="life-sidebar" aria-label="Daygem navigation">
+    <div class="sidebar-brand"><span class="brand-gem" aria-hidden="true">✦</span><div><strong>Daygem</strong><small>YOUR INTENTIONAL LIFE</small></div></div>
+    <p class="sidebar-label">WORKSPACE</p>
+    <nav class="sidebar-nav" aria-label="Workspace">
+      <button class="side-link active" type="button" data-view-link="dashboard"><span aria-hidden="true">⌂</span> Dashboard</button>
+      <button class="side-link" type="button" data-view-link="calendar"><span aria-hidden="true">▦</span> Calendar</button>
+      <button class="side-link" type="button" data-view-link="planner"><span aria-hidden="true">◷</span> Master planner</button>
+      <button class="side-link" type="button" data-view-link="vision"><span aria-hidden="true">♡</span> Vision board</button>
+      <button class="side-link" type="button" data-view-link="capture"><span aria-hidden="true">＋</span> Quick capture</button>
+      <button class="side-link" type="button" data-view-link="reset"><span aria-hidden="true">↻</span> Sunday reset</button>
+    </nav>
+    <p class="sidebar-label">LIFE AREAS</p>
+    <nav class="sidebar-nav" aria-label="Life areas">
+      <button class="side-link" type="button" data-view-link="finances"><span aria-hidden="true">$</span> Finances</button>
+      <button class="side-link" type="button" data-view-link="travel"><span aria-hidden="true">✈</span> Travel</button>
+      <button class="side-link" type="button" data-view-link="moving"><span aria-hidden="true">⌂</span> Moving</button>
+      <button class="side-link" type="button" data-view-link="career"><span aria-hidden="true">↗</span> Career &amp; education</button>
+      <button class="side-link" type="button" data-view-link="health"><span aria-hidden="true">❀</span> Health &amp; wellness</button>
+      <button class="side-link" type="button" data-view-link="business"><span aria-hidden="true">✧</span> Business &amp; creativity</button>
+      <button class="side-link" type="button" data-view-link="home"><span aria-hidden="true">⌂</span> Home &amp; lifestyle</button>
+      <button class="side-link" type="button" data-view-link="growth"><span aria-hidden="true">✦</span> Personal growth</button>
+      <button class="side-link" type="button" data-view-link="progress"><span aria-hidden="true">◔</span> Progress</button>
+    </nav>
+    <div class="sidebar-note"><span aria-hidden="true">✦</span><p>A gentle space to plan, care for yourself, and grow.</p></div>
+  </aside>
+    <main class="app-shell"><div id="pearlBorder" class="pearl-border" aria-hidden="true"></div>
+
+
+
+    <div class="workspace-quick-tools" aria-label="Quick tools">
+      <div class="quick-tools-title"><span aria-hidden="true">✧</span><span>QUICK TOOLS</span></div>
+      <div class="quick-tools-track">
+        <div class="workspace-search" role="search"><label class="visually-hidden" for="dashboardSearch">Search Daygem</label><input id="dashboardSearch" type="search" placeholder="Search Daygem…"><button id="dashboardSearchButton" type="button" aria-label="Search Daygem">⌕</button></div>
+        <button id="headerAddTask" class="quick-tool-button" type="button"><span aria-hidden="true">＋</span> Add task</button>
+        <button id="headerTheme" class="quick-tool-button" type="button"><span aria-hidden="true">✧</span> Choose theme</button>
+      </div>
+    </div>    <div id="pageContainer" class="page-container">
+      <section class="view-page active" id="view-dashboard" aria-labelledby="dashboardTitle">
+        <div class="view-heading"><p class="eyebrow">YOUR INTENTIONAL LIFE</p><h2 id="dashboardTitle">Dashboard</h2><p>A calm overview of today and the next small step.</p></div>
+        <div class="dashboard-summary">
+          <article class="summary-card"><span>Today</span><strong id="dashboardTaskCount">0</strong><small>open tasks</small></article>
+          <article class="summary-card"><span>Wellness</span><strong id="dashboardHabitCount">0</strong><small>habits to check in</small></article>
+          <article class="summary-card"><span>Career</span><strong id="dashboardCareerCount">0</strong><small>placement goals</small></article>
+        </div>        <div class="dashboard-wellness-strip" aria-label="Mood and energy this week">
+          <span class="wellness-strip-mark" aria-hidden="true">☾</span>
+          <span class="wellness-strip-label">Last 7 days</span>
+          <strong id="dashboardMoodCheckins">0</strong><span>mood check-ins</span>
+          <span class="wellness-strip-divider" aria-hidden="true"></span>
+          <strong id="dashboardEnergyAverage">—</strong><span>average energy / 5</span>
+        </div>
+        <div class="dashboard-quick-links">
+          <button type="button" data-open-view="capture">＋ Capture a task</button>
+          <button type="button" data-open-view="planner">◷ Plan the day</button>
+          <button type="button" data-open-view="health">❀ Check in with yourself</button>
+        </div>
+        <div id="dashboardThemeHost" class="dashboard-theme-host"></div>
+        <div id="dashboardMoodHost"></div>
+      </section>
+
+      <section class="view-page" id="view-calendar" aria-labelledby="calendarPageTitle">
+        <div class="view-heading"><p class="eyebrow">YOUR DAYS, AT A GLANCE</p><h2 id="calendarPageTitle">Calendar</h2><p>See the date, local time, and weather together.</p></div>
+        <div class="calendar-page-layout"><div id="calendarContent"></div><div id="weatherContent"></div></div>
+      </section>
+
+      <section class="view-page" id="view-planner" aria-labelledby="plannerTitle">
+        <div class="view-heading"><p class="eyebrow">MAKE SPACE FOR WHAT MATTERS</p><h2 id="plannerTitle">Master planner</h2><p>Save more than one plan for the selected date.</p></div>
+        <div id="plannerContent"></div>
+      </section>
+
+      <section class="view-page" id="view-vision" aria-labelledby="visionTitle">
+        <div class="view-heading"><p class="eyebrow">PICTURE WHAT YOU’RE GROWING TOWARD</p><h2 id="visionTitle">Vision board</h2><p>Collect dreams, reminders, and milestones in one private place.</p></div>
+        <div class="vision-grid">
+          <article class="vision-feature"><span aria-hidden="true">✧</span><h3>A life that feels like yours</h3><p>Save a few words about the person you’re becoming and the things you want to make room for.</p></article>
+          <section class="module-card" data-module="vision" data-module-title="My vision notes" data-module-prompt="Add a dream, milestone, or reminder…"></section>
+        </div>
+      </section>
+
+      <section class="view-page" id="view-capture" aria-labelledby="captureTitle">
+        <div class="view-heading"><p class="eyebrow">CATCH IT BEFORE IT GETS LOST</p><h2 id="captureTitle">Quick capture</h2><p>Put a task or thought somewhere safe, then sort it later.</p></div>
+        <div class="capture-card"><h3>Today’s tasks</h3><div id="quickTaskEntry"></div><ul id="quickTaskList" class="item-list"></ul></div>
+        <div id="quickJournalContent"></div>
+      </section>
+
+      <section class="view-page" id="view-reset" aria-labelledby="resetTitle">
+        <div class="view-heading"><p class="eyebrow">A SOFTER START TO THE WEEK</p><h2 id="resetTitle">Sunday reset</h2><p>Review the week, clear a little space, and choose what matters next.</p></div>
+        <div id="resetReview"></div>
+        <section class="module-card" data-module="reset" data-module-title="My reset checklist" data-module-prompt="Add one reset step…"></section>
+      </section>
+
+      <section class="view-page" id="view-finances" aria-labelledby="financesTitle">
+        <div class="view-heading"><p class="eyebrow">MAKE ROOM FOR YOUR PLANS</p><h2 id="financesTitle">Finances</h2><p>Keep private savings goals and money reminders on this device.</p></div>
+        <section class="module-card" data-module="finances" data-module-title="Money goals & reminders" data-module-prompt="Add a savings goal or reminder…"></section>
+      </section>
+
+      <section class="view-page" id="view-travel" aria-labelledby="travelTitle">
+        <div class="view-heading"><p class="eyebrow">PLACES YOU’D LOVE TO SEE</p><h2 id="travelTitle">Travel</h2><p>Collect trip ideas and the little steps that help you get there.</p></div>
+        <section class="module-card" data-module="travel" data-module-title="Trips & places" data-module-prompt="Add a place or trip idea…"></section>
+      </section>
+
+      <section class="view-page" id="view-moving" aria-labelledby="movingTitle">
+        <div class="view-heading"><p class="eyebrow">ONE BOX AT A TIME</p><h2 id="movingTitle">Moving</h2><p>Gather moving tasks, dates, and reminders in one spot.</p></div>
+        <section class="module-card" data-module="moving" data-module-title="Moving checklist" data-module-prompt="Add a moving task…"></section>
+      </section>
+
+      <section class="view-page" id="view-career" aria-labelledby="careerPageTitle">
+        <div class="view-heading"><p class="eyebrow">YOUR NEXT CHAPTER</p><h2 id="careerPageTitle">Career &amp; education</h2><p>Build ECE skills and prepare for the placement you want.</p></div>
+        <section class="graduation-card" aria-labelledby="graduationTitle">
+          <div class="graduation-copy"><p class="eyebrow">A MILESTONE TO LOOK FORWARD TO</p><h3 id="graduationTitle">Graduation countdown</h3><p id="graduationCountdown">Choose your expected graduation date to start the countdown.</p></div>
+          <label for="graduationDate">My graduation date</label><input id="graduationDate" type="date">
+        </section>        <div id="careerGoalsHost"></div>
+        <div id="careerGuideHost"></div>
+      </section>
+
+      <section class="view-page" id="view-health" aria-labelledby="healthTitle">
+        <div class="view-heading"><p class="eyebrow">CARE FOR YOURSELF WITH GRACE</p><h2 id="healthTitle">Health &amp; wellness</h2><p>Notice how you feel and keep gentle habits visible.</p></div>
+        <div id="healthMoodHost"></div>
+        <div id="healthHabitsHost"></div>
+      </section>
+
+      <section class="view-page" id="view-business" aria-labelledby="businessTitle">
+        <div class="view-heading"><p class="eyebrow">IDEAS DESERVE A PLACE TO LAND</p><h2 id="businessTitle">Business &amp; creativity</h2><p>Save projects, creative sparks, and your next actions.</p></div>
+        <section class="module-card" data-module="business" data-module-title="Ideas & projects" data-module-prompt="Add an idea or project step…"></section>
+      </section>
+
+      <section class="view-page" id="view-home" aria-labelledby="homeTitle">
+        <div class="view-heading"><p class="eyebrow">MAKE YOUR SPACE WORK FOR YOU</p><h2 id="homeTitle">Home &amp; lifestyle</h2><p>Keep the routines and small home tasks that support your days.</p></div>
+        <section class="module-card" data-module="home" data-module-title="Home & lifestyle list" data-module-prompt="Add a home task or routine…"></section>
+      </section>
+
+      <section class="view-page" id="view-growth" aria-labelledby="growthTitle">
+        <div class="view-heading"><p class="eyebrow">BECOMING, ONE STEP AT A TIME</p><h2 id="growthTitle">Personal growth</h2><p>Track the practices and goals that help you feel more like yourself.</p></div>
+        <section class="module-card" data-module="growth" data-module-title="Personal goals" data-module-prompt="Add a goal or reflection…"></section>
+      </section>
+
+      <section class="view-page" id="view-progress" aria-labelledby="progressTitle">
+        <div class="view-heading"><p class="eyebrow">SMALL STEPS ADD UP</p><h2 id="progressTitle">Progress</h2><p>A simple snapshot of the goals and habits you’ve kept moving.</p></div>
+        <div class="progress-dashboard" id="progressDashboard"></div>
+        <div id="progressReview"></div>
+      </section>
+    </div>
+    <section class="theme-area">
+      <p class="section-caption">Choose your gemstone theme</p>
+      <div class="theme-grid" id="themeGrid">
+        <span class="theme-glider" id="themeGlider"></span>
+        <button class="theme-pill" type="button" data-theme="january">January<small>Garnet</small></button>
+        <button class="theme-pill" type="button" data-theme="february">February<small>Amethyst</small></button>
+        <button class="theme-pill" type="button" data-theme="march">March<small>Aquamarine</small></button>
+        <button class="theme-pill" type="button" data-theme="april">April<small>Crystal</small></button>
+        <button class="theme-pill" type="button" data-theme="may">May<small>Emerald</small></button>
+        <button class="theme-pill" type="button" data-theme="june">June<small>Pearl</small></button>
+        <button class="theme-pill" type="button" data-theme="july">July<small>Ruby</small></button>
+        <button class="theme-pill" type="button" data-theme="august">August<small>Peridot</small></button>
+        <button class="theme-pill" type="button" data-theme="september">September<small>Sapphire</small></button>
+        <button class="theme-pill" type="button" data-theme="october">October<small>Opal</small></button>
+        <button class="theme-pill" type="button" data-theme="november">November<small>Topaz</small></button>
+        <button class="theme-pill" type="button" data-theme="december">December<small>Turquoise</small></button>
+      </div>
+    </section>
+
+    <section class="day-overview" aria-label="Calendar, date plan, weather and time">
+      <section id="calendarCard" class="calendar-card" aria-labelledby="calendarTitle">
+        <div class="calendar-heading"><div><p class="eyebrow">YOUR DAYS, AT A GLANCE</p><h2 id="calendarTitle">Calendar</h2></div><button id="calendarToday" class="today-shortcut" type="button">Today</button></div>
+        <div class="calendar-controls"><button id="calendarPrev" class="calendar-arrow" type="button" aria-label="Previous month">‹</button><strong id="calendarMonth"></strong><button id="calendarNext" class="calendar-arrow" type="button" aria-label="Next month">›</button></div>
+        <p class="calendar-focus-date"><strong id="calendarSelectedFull"></strong><span id="calendarDayBadge">TODAY</span></p><div class="calendar-weekdays" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+        <div id="calendarDays" class="calendar-days" role="grid" aria-label="Month dates"></div>
+        <p class="calendar-today-copy"><span id="dateStatusLabel">Today</span> is <strong id="todayDateText"></strong></p>
+        <div class="date-plan">
+          <label for="planText">Plan for <strong id="selectedDateText"></strong></label>
+          <div class="date-plan-fields">
+            <input id="planText" type="text" maxlength="100" placeholder="What do you want to do?">
+            <div class="time-field"><span>At</span><div class="time-control"><button id="timePickerButton" class="time-clock-button" type="button" aria-label="Choose a time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></button><input id="planTime" class="time-native" type="hidden" aria-label="Plan time"><span id="planTimeDisplay">Any time</span></div></div>
+          </div>
+          <div class="date-plan-actions"><button id="saveDatePlan" type="button">Add plan</button><button id="clearDatePlan" type="button">Clear day</button></div>
+          <div id="clockPickerBackdrop" class="clock-picker-backdrop" hidden>
+            <section class="analog-time-picker" role="dialog" aria-modal="true" aria-labelledby="clockPickerTitle">
+              <div class="analog-picker-heading"><div><p class="eyebrow">A LITTLE TIME FOR YOU</p><h3 id="clockPickerTitle">Choose hour</h3></div><button id="closeClockPicker" class="close-clock-picker" type="button">Close</button></div>
+              <div id="clockPreview" class="clock-preview">12:00 AM</div>
+              <div id="analogDial" class="analog-dial"><div id="clockDialNumbers" class="clock-dial-numbers"></div><span id="clockHand" class="clock-hand"></span><span class="clock-hand-center"></span></div>
+              <div class="clock-picker-footer"><div class="clock-period"><button id="clockAm" type="button">AM</button><button id="clockPm" type="button">PM</button></div><button id="clockStepButton" class="clock-next-step" type="button">Choose minutes</button></div>
+            </section>
+          </div>          <p id="planFeedback" class="plan-feedback" aria-live="polite"></p>
+          <ul id="dayPlanList" class="day-plan-list" aria-label="Plans for selected date"></ul>
+          <section class="day-journal" aria-labelledby="journalTitle">
+            <div class="journal-heading">
+              <div>
+                <p class="eyebrow">A PAGE FOR YOUR THOUGHTS</p>
+                <h3 id="journalTitle">Journal for <span id="journalDateLabel"></span></h3>
+              </div>
+            </div>
+            <label class="visually-hidden" for="journalText">Write a journal note</label>
+            <textarea id="journalText" rows="3" maxlength="2000" placeholder="What would you like to remember about this day?"></textarea>
+            <div class="journal-actions">
+              <button id="saveJournalNote" type="button">Save note</button>
+              <button id="recordJournalVoice" class="journal-record" type="button">Record voice note</button>
+            </div>
+            <p id="journalStatus" class="journal-status" aria-live="polite">Notes stay in this browser.</p>
+            <ul id="journalEntries" class="journal-entries" aria-label="Journal notes for selected date"></ul>
+            <div id="journalVoiceEntries" class="journal-voice-entries" aria-label="Voice recordings for selected date"></div>
+          </section>
+        </div>
+      </section>
+      <section class="weather-card" aria-labelledby="weatherTitle"><p class="eyebrow">A LITTLE OUTSIDE CHECK</p><h2 id="weatherTitle">Weather &amp; time</h2><div class="clock-panel"><span class="weather-label">Your local time</span><strong id="liveClock" class="live-clock"><span id="liveClockTime">--:--:--</span><span id="liveClockPeriod">--</span></strong><span id="todayLongDate" class="clock-date"></span></div><label class="city-label" for="weatherCity">Weather location</label><div class="weather-search"><input id="weatherCity" type="search" placeholder="Enter a city, e.g. Chennai"><button id="getWeather" type="button">Get weather</button></div><div id="weatherResult" class="weather-result" aria-live="polite">Enter a city to see the forecast for the selected date.</div><p class="weather-credit">Forecast by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></p></section>
+    </section>
+    <nav class="panel-tabs" aria-label="Daygem sections">
+      <button class="panel-tab active" type="button" data-panel="today">Today</button>
+      <button class="panel-tab" type="button" data-panel="habits">Habits</button>
+      <button class="panel-tab" type="button" data-panel="career">Career</button>
+    </nav>
+
+    <div class="panels-window">
+      <div class="panels-track" id="panelsTrack">
+        <section class="panel" id="todayPanel" aria-label="Today">
+          <div class="panel-content">
+            <p class="eyebrow">A FRESH PAGE</p>
+            <h2>Today</h2>
+            <p class="panel-note">Choose one small thing to begin.</p>
+
+            <section class="mood-card" aria-labelledby="moodTitle">
+              <div class="mood-heading">
+                <div>
+                  <p class="eyebrow">A MOMENT FOR YOU</p>
+                  <h3 id="moodTitle">Mood &amp; energy</h3>
+                </div>
+                <span class="mood-save-note" id="moodStatus" aria-live="polite">Saved on this device</span>
+              </div>
+              <p class="mood-question">How are you feeling today?</p>
+              <div class="mood-options" id="moodChoices" role="group" aria-label="Choose today's mood">
+                <button type="button" class="mood-choice" data-mood="low" aria-label="Low mood"><span>☁</span><small>Low</small></button>
+                <button type="button" class="mood-choice" data-mood="wobbly" aria-label="A little unsure"><span>◔</span><small>Unsure</small></button>
+                <button type="button" class="mood-choice" data-mood="steady" aria-label="Steady mood"><span>◡</span><small>Steady</small></button>
+                <button type="button" class="mood-choice" data-mood="good" aria-label="Good mood"><span>☀</span><small>Good</small></button>
+                <button type="button" class="mood-choice" data-mood="bright" aria-label="Bright mood"><span>✦</span><small>Bright</small></button>
+              </div>
+              <div class="energy-heading"><span>Energy today</span><strong id="energyValue">Not rated</strong></div>
+              <div class="energy-options" id="energyChoices" role="group" aria-label="Choose energy level">
+                <button type="button" data-energy="1" aria-label="Energy 1 of 5">1</button>
+                <button type="button" data-energy="2" aria-label="Energy 2 of 5">2</button>
+                <button type="button" data-energy="3" aria-label="Energy 3 of 5">3</button>
+                <button type="button" data-energy="4" aria-label="Energy 4 of 5">4</button>
+                <button type="button" data-energy="5" aria-label="Energy 5 of 5">5</button>
+              </div>
+              <div class="mood-week">
+                <div class="mood-week-heading"><strong>This week</strong><span id="moodWeekAverage">No check-ins yet</span></div>
+                <div class="mood-week-chart" id="moodWeekChart" aria-label="Mood and energy over the past seven days"></div>
+              </div>
+            </section>
+            <div class="entry-row">
+              <input id="taskInput" type="text" placeholder="Add a task for today">
+              <button id="addTask" type="button">Add task</button>
+            </div>
+            <ul class="item-list" id="taskList"></ul>
+            <section class="weekly-review" aria-labelledby="weeklyReviewTitle">
+              <div class="weekly-review-heading">
+                <div>
+                  <p class="eyebrow">A LITTLE LOOK BACK</p>
+                  <h3 id="weeklyReviewTitle">Your week in Daygem</h3>
+                </div>
+                <span class="weekly-range">Past 7 days</span>
+              </div>
+              <div class="weekly-stats">
+                <article class="weekly-stat"><span class="weekly-stat-icon">✦</span><strong id="weekMoodDays">0</strong><small>mood check-ins</small></article>
+                <article class="weekly-stat"><span class="weekly-stat-icon">◌</span><strong id="weekEnergyAverage">—</strong><small>average energy</small></article>
+                <article class="weekly-stat"><span class="weekly-stat-icon">♡</span><strong id="weekTasksDone">0</strong><small>tasks completed</small></article>
+                <article class="weekly-stat"><span class="weekly-stat-icon">❀</span><strong id="weekHabitsDone">0</strong><small>habits completed</small></article>
+                <article class="weekly-stat"><span class="weekly-stat-icon">↗</span><strong id="weekCareerDone">0</strong><small>career milestones</small></article>
+              </div>
+              <p class="weekly-review-note" id="weeklyReviewNote">Your weekly snapshot will grow as you check in and complete things.</p>
+            </section>
+            <section class="ai-coach" aria-labelledby="coachTitle">
+              <div class="coach-heading">
+                <div>
+                  <p class="eyebrow">A KIND VOICE IN YOUR CORNER</p>
+                  <h3 id="coachTitle">Daygem Guide</h3>
+                </div>
+                <span class="coach-online" id="coachConnection">Connecting…</span>
+              </div>
+              <p class="coach-intro">Daily support for your plans, ECE studies, and placement preparation.</p>
+              <div class="coach-prompts" aria-label="Quick prompts">
+                <button type="button" data-coach-prompt="Help me make a realistic plan for today with three small priorities.">Plan my day</button>
+                <button type="button" data-coach-prompt="Give me a short ECE placement preparation activity I can do today.">ECE practice</button>
+                <button type="button" data-coach-prompt="I feel stuck. Help me choose one small next step.">Help me get started</button>
+              </div>
+              <div class="coach-messages" id="coachMessages" role="log" aria-live="polite" aria-relevant="additions">
+                <p class="coach-message coach-assistant">Hi Yamini. Tell me what you’re working on, and we’ll make the next step manageable.</p>
+              </div>
+              <form id="coachForm" class="coach-form">
+                <label class="visually-hidden" for="coachInput">Message Daygem Guide</label>
+                <textarea id="coachInput" rows="2" maxlength="1600" placeholder="Ask for help with today's plan or placement prep…" required></textarea>
+                <button id="coachSend" type="submit">Send</button>
+              </form>
+              <p id="coachStatus" class="coach-status">Your journal, mood, and tracker data are not attached automatically.</p>
+            </section>
+          </div>
+        </section>
+
+        <section class="panel" id="habitsPanel" aria-label="Daily habits">
+          <div class="panel-content">
+            <p class="eyebrow">LITTLE STEPS, OFTEN</p>
+            <h2>Daily habits</h2>
+            <p class="progress-copy" id="habitProgress">0 of 0 completed</p>
+
+            <div class="entry-row">
+              <input id="habitInput" type="text" placeholder="Add a habit, like jogging">
+              <button id="addHabit" type="button">Add habit</button>
+            </div>
+            <ul class="item-list" id="habitList"></ul>
+          </div>
+        </section>
+
+        <section class="panel" id="careerPanel" aria-label="Career progress">
+          <div class="panel-content">
+            <p class="eyebrow">YOUR NEXT CHAPTER</p>
+            <h2>Career progress</h2>
+            <p class="panel-note">Small steps toward your placement goal.</p>
+
+            <div class="career-summary">
+              <strong id="careerPercent">0%</strong>
+              <span id="careerCount">0 of 0 goals complete</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="careerProgress"></div>
+            </div>
+
+            <div class="career-entry">
+              <div class="category-wrap">
+                <select id="careerCategory" aria-label="Goal category">
+                  <option value="ECE skills">ECE skills</option>
+                  <option value="Coding">Coding</option>
+                  <option value="Projects">Projects</option>
+                  <option value="Placement prep">Placement prep</option>
+                </select>
+                <span class="category-heart" aria-hidden="true">♥</span>
+              </div>
+              <input id="careerInput" type="text" placeholder="Add a preparation goal">
+              <button id="addCareerGoal" type="button">Add goal</button>
+            </div>
+            <ul class="item-list" id="careerList"></ul>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="app-footer">A little progress is still progress ✦</footer>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="extra.js"></script>
+</body>
+</html>
+
+
+
+
+
